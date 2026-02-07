@@ -1,0 +1,186 @@
+:root {
+  --bg: #090914;
+  --panel: rgba(18, 15, 34, 0.7);
+  --text: #f6f5ff;
+  --muted: #b8b4db;
+  --accent: #dba4ff;
+  --accent-soft: #f4d4ff;
+  font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #171233 0%, var(--bg) 55%);
+  color: var(--text);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.pre-entry {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  transition: opacity 900ms ease;
+  padding: 2rem;
+}
+
+.pre-entry p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
+
+.pre-entry .signature {
+  color: var(--accent-soft);
+  margin-top: 1rem;
+  font-size: 1.35rem;
+}
+
+.pre-entry button,
+.password-row button,
+.moon,
+.heart-btn {
+  border: 1px solid rgba(219, 164, 255, 0.45);
+  background: rgba(219, 164, 255, 0.1);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+}
+
+.fade-away {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+
+.story {
+  width: min(900px, 92vw);
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1200ms ease, transform 1200ms ease;
+  padding-bottom: 5rem;
+}
+
+.story.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.panel {
+  padding: 3.2rem 2rem;
+  border: 1px solid rgba(154, 132, 217, 0.3);
+  background: var(--panel);
+  border-radius: 18px;
+  margin: 1.2rem 0;
+  box-shadow: 0 0 26px rgba(181, 132, 255, 0.09);
+  animation: rise 0.9s ease both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--accent-soft);
+}
+
+p {
+  margin: 0.4rem 0;
+  line-height: 1.6;
+}
+
+small {
+  display: block;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.spacer {
+  opacity: 0.5;
+}
+
+.unlock {
+  position: relative;
+  min-height: 320px;
+}
+
+.floating-hearts {
+  min-height: 140px;
+  position: relative;
+  margin: 1.2rem 0;
+}
+
+.heart-btn {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.2rem;
+  color: var(--accent-soft);
+  animation: glow 3s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    box-shadow: 0 0 8px rgba(219, 164, 255, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(219, 164, 255, 0.5);
+  }
+}
+
+.password-row {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.password-row input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 0.6rem 0.8rem;
+}
+
+.final {
+  filter: blur(4px);
+  opacity: 0.65;
+  transition: filter 500ms ease, opacity 500ms ease;
+  position: relative;
+}
+
+.final.revealed {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.moon {
+  margin-top: 1rem;
+}
+
+.secret {
+  border-color: rgba(244, 212, 255, 0.5);
+}
